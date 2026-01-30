@@ -63,11 +63,26 @@ if [ $? -eq 0 ]; then
     echo "正在上传文件到服务器..."
     echo "正在执行: scp -r dist/* root@8.134.98.247:/www/wwwroot/xindeh.xyz/citytest2/"
 
-    # 使用 expect 自动输入密码
+    # 先在服务器创建目录
+    echo "创建远程目录..."
+    if command -v expect &> /dev/null; then
+        expect -c "
+        spawn ssh root@8.134.98.247 \"mkdir -p /www/wwwroot/xindeh.xyz/citytest2\"
+        set timeout 60
+        expect \"password:\"
+        send \"87368890Hxd\r\"
+        expect eof
+        "
+    else
+        ssh root@8.134.98.247 "mkdir -p /www/wwwroot/xindeh.xyz/citytest2"
+    fi
+
+    # 上传文件
+    echo "上传文件中..."
     if command -v expect &> /dev/null; then
         expect -c "
         spawn scp -r dist root@8.134.98.247:/www/wwwroot/xindeh.xyz/citytest2/
-        set timeout 60
+        set timeout 120
         expect \"password:\"
         send \"87368890Hxd\r\"
         expect eof
@@ -76,10 +91,10 @@ if [ $? -eq 0 ]; then
         "
         UPLOAD_STATUS=$?
     else
-        # 如果没有安装 expect，使用手动输入方式
         echo "系统未安装 expect 命令，请手动输入密码..."
         scp -r dist root@8.134.98.247:/www/wwwroot/xindeh.xyz/citytest2/
         UPLOAD_STATUS=$?
+    fi
     fi
 
     # 检查上传是否成功

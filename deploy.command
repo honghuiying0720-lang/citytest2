@@ -61,12 +61,12 @@ if [ $? -eq 0 ]; then
 
     # 上传文件到服务器
     echo "正在上传文件到服务器..."
-    echo "正在执行: scp -r dist/* root@8.134.98.247:/www/wwwroot/xindeh.xyz/citytest/"
+    echo "正在执行: scp -r dist/* root@8.134.98.247:/www/wwwroot/xindeh.xyz/citytest2/"
 
     # 使用 expect 自动输入密码
     if command -v expect &> /dev/null; then
         expect -c "
-        spawn scp -r dist root@8.134.98.247:/www/wwwroot/xindeh.xyz/citytest/
+        spawn scp -r dist root@8.134.98.247:/www/wwwroot/xindeh.xyz/citytest2/
         set timeout 60
         expect \"password:\"
         send \"87368890Hxd\r\"
@@ -78,7 +78,7 @@ if [ $? -eq 0 ]; then
     else
         # 如果没有安装 expect，使用手动输入方式
         echo "系统未安装 expect 命令，请手动输入密码..."
-        scp -r dist root@8.134.98.247:/www/wwwroot/xindeh.xyz/citytest/
+        scp -r dist root@8.134.98.247:/www/wwwroot/xindeh.xyz/citytest2/
         UPLOAD_STATUS=$?
     fi
 
@@ -87,7 +87,7 @@ if [ $? -eq 0 ]; then
         echo "上传成功！"
         echo "========================================"
         echo "   部署完成！"
-        echo "   请访问 https://xindeh.xyz/citytest 查看更新"
+        echo "   请访问 https://xindeh.xyz/citytest2 查看更新"
         echo "========================================"
     else
         echo "上传失败，请检查服务器连接和密码"
